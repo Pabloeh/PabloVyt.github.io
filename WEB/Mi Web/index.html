@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Juegos con Contraseña</title>
+<style>
+    body {
+        background: #111;
+        color: white;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+    }
+
+    #login {
+        margin-top: 200px;
+    }
+
+    input {
+        padding: 10px;
+        font-size: 18px;
+        width: 250px;
+        border-radius: 8px;
+        border: none;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 18px;
+        margin-top: 10px;
+        cursor: pointer;
+        border-radius: 10px;
+        border: none;
+        background: #222;
+        color: white;
+    }
+
+    button:hover {
+        background: #444;
+    }
+
+    #panel {
+        display: none;
+        margin-top: 20px;
+    }
+
+    .juego-btn {
+        display: inline-block;
+        background: #222;
+        border: 2px solid #444;
+        color: white;
+        margin: 8px;
+        padding: 12px;
+        text-decoration: none;
+        font-size: 18px;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+    .juego-btn:hover {
+        background: #444;
+    }
+
+    #iframe-juego {
+        width: 100%;
+        height: 600px;
+        border: none;
+        margin-top: 20px;
+    }
+
+    #fullscreen-btn {
+        display: none;
+        margin: 10px auto;
+        padding: 10px 20px;
+        font-size: 16px;
+        border-radius: 10px;
+        background: #333;
+        color: white;
+        cursor: pointer;
+        border: none;
+    }
+
+    #fullscreen-btn:hover {
+        background: #555;
+    }
+</style>
+</head>
+<body>
+
+<div id="login">
+    <h2>Introduce la contraseña</h2>
+    <input type="password" id="password" placeholder="Contraseña">
+    <br>
+    <button onclick="entrar()">Entrar</button>
+    <p id="error" style="color: red; display:none;">Contraseña incorrecta</p>
+</div>
+
+<div id="panel">
+    <h2>🎮 Juegos disponibles</h2>
+    <div id="botones-juegos"></div>
+    <button id="fullscreen-btn" onclick="pantallaCompleta()">Pantalla Completa</button>
+    <iframe id="iframe-juego" src="" title="Juego"></iframe>
+</div>
+
+<script>
+// Contraseña
+const PASSWORD = "profes fuera";
+
+// TUS JUEGOS EXACTOS
+const juegos = [
+    "crazy-cattle-3d",
+    "escape-road",
+    "granny",
+    "moto-x3m",
+    "ragdoll-hit",
+    "smash-carts"
+];
+
+function entrar() {
+    const pass = document.getElementById("password").value;
+    if(pass === PASSWORD){
+        document.getElementById("login").style.display = "none";
+        document.getElementById("panel").style.display = "block";
+        mostrarJuegos();
+    } else {
+        document.getElementById("error").style.display = "block";
+    }
+}
+
+function mostrarJuegos() {
+    const container = document.getElementById("botones-juegos");
+    container.innerHTML = "";
+
+    juegos.forEach(juego => {
+        const btn = document.createElement("button");
+        btn.className = "juego-btn";
+
+        // Mostrar nombre bonito
+        btn.textContent = juego
+            .replace(/-/g, " ")
+            .replace(/\b\w/g, l => l.toUpperCase());
+
+        btn.onclick = () => cargarJuego(juego);
+        container.appendChild(btn);
+    });
+}
+
+function cargarJuego(juego) {
+    document.getElementById("iframe-juego").src = "juegos/" + juego + "/index.html";
+    document.getElementById("fullscreen-btn").style.display = "block";
+}
+
+function pantallaCompleta() {
+    const iframe = document.getElementById("iframe-juego");
+    if (iframe.requestFullscreen) iframe.requestFullscreen();
+    else if (iframe.webkitRequestFullscreen) iframe.webkitRequestFullscreen();
+    else if (iframe.msRequestFullscreen) iframe.msRequestFullscreen();
+}
+</script>
+
+</body>
+</html>
